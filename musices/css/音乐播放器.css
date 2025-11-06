@@ -1,0 +1,94 @@
+.music{
+    /* width: 1310px; */
+    height: 600px;
+    background-color: #371e43;
+    padding: 30px;
+    color: rgb(172, 163, 163);
+    margin: 30px auto;
+    display: flex;
+}
+.music .liebiao{
+    width: 500px;
+    height: 515px;
+    overflow: auto;
+    background-color: #371e43;
+    margin: 0;
+    float: left;
+    width: 100vh;
+}
+.music .liebiao li{
+    background-color: #1415151d;
+    border-bottom: black solid 1px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 3px;
+}
+.music .liebiao a{
+    display: inline-block;
+    font-size: 25px;
+
+    padding-bottom:  8px;
+    text-decoration: none;
+}
+.music .liebiao a:hover{
+    color: rgb(237, 229, 229);
+}
+.music .liebiao::-webkit-scrollbar {
+  width: 0.5em;  /* 设置滚动条宽度 */
+}
+
+.music .left{
+    /* margin-left: 100px; */
+    background-color: #371e43;
+    padding: 30px;
+    float: left;
+    width: 100vh;
+    text-align: center;
+}
+/* 歌曲名字显示 */
+.music h3{
+    font-size: 40px;
+    color:#8c8787;
+    margin: 15px 0;
+    text-align: center;
+
+}
+/* 歌曲背景图片模块 */
+.music img{
+    width: 300px;
+    height: 300px;
+    
+    /* 设置圆角的大小 */
+    border: 5px solid black;
+    border-radius: 110px;
+}
+audio::-webkit-media-controls-enclosure {
+    background-color: rgba(216, 218, 221, 0.0);
+}
+.pink{
+    color: rgb(200, 202, 159);
+    font-weight: 700;
+}
+/* 歌词显示 */
+.music .right{
+    height: 515px;
+    overflow: auto;
+    background-color: #371e43;
+    margin: 0;
+    float: left;
+    font-family: 楷体;
+    color: rgba(250, 235, 215, 0.436);
+    font-size: 25px;
+    width: 100vh;
+}
+.music .right::-webkit-scrollbar {
+  width: 0em;  /* 设置滚动条宽度 */
+}
+
+.music .right p{
+    text-align: center;
+}
+
+ul{
+    list-style: none;
+}

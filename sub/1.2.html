@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box1{
+            width: 800px;
+            /* height: 1000px; */
+            background-color: #f3f3f3;
+            margin: 50px auto;
+            padding: 80px 80px;
+            border: 10px solid black;
+        }
+        .box1 p{
+            font-size: 20px;
+            line-height: 24px;
+            white-space: pre-wrap;
+        }
+        .glood{
+            color: #6a9955;
+        }
+        body{
+            background-color: #e8b8b8;
+        }
+        *{
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">DNS配置模板</h1>
+    <h6 style="text-align: center;">《按ctrl+A全选复制粘贴》</h6>
+    <div class="box1">
+        <p style="color: red;">DNS主配置文件</p>
+        <p>options {</p>
+        <p></p>
+        <p>        directory "/var/named" ;</p>
+        <p></p>
+        <p class="glood">        /*</p>
+        <p class="glood">         - If you are building an AUTHORITATIVE DNS server, do NOT enable recursion.</p>
+        <p class="glood">         - If you are building a RECURSIVE (caching) DNS server, you need to enable</p>
+        <p class="glood">           recursion.</p>
+        <p class="glood">         - If your recursive DNS server has a public IP address, you MUST enable access</p>
+        <p class="glood">           control to limit queries to your legitimate users. Failing to do so will</p>
+        <p class="glood">           cause your server to become part of large scale DNS amplification</p>
+        <p class="glood">           attacks. Implementing BCP38 within your network would greatly</p>
+        <p class="glood">           reduce such attack surface</p>
+        <p class="glood">        */</p>
+        <p>};</p>
+        <p></p>
+        <p>logging {</p>
+        <p>        channel default_debug {</p>
+        <p>                file "data/named.run";</p>
+        <p>                severity dynamic;</p>
+        <p>        };</p>
+        <p>};</p>
+        <p></p>
+        <p>zone "." IN {</p>
+        <p>        type hint;</p>
+        <p>        file "named.ca";</p>
+        <p>};</p>
+        <p></p>
+        <p>zone "test.org" IN {</p>
+        <p>        type master;</p>
+        <p>        file "test.org";</p>
+        <p>};</p>
+        <p></p>
+        <p></p>
+        <p>zone "221.168.192.in-addr.arpa" IN {</p>
+        <p>        type master;</p>
+        <p>        file "221.168.192";</p>
+        <p>};</p>
+        <p></p>
+        <p>include "/etc/named.rfc1912.zones";</p>
+        <p>include "/etc/named.root.key";</p>
+        <p style="color: red;">正向解析模板</p>
+        <p>$TTL 86400</p>
+        <p>test.org.       IN   SOA       dns.test.org.  root.test.org (</p>
+        <p>                                        2017121314      ; Serial</p>
+        <p>                                        28800   ; Refresh</p>
+        <p>                                        14400   ; Retry</p>
+        <p>                                        3600000 ; Expire</p>
+        <p>                                        86400 ) ; Minimum</p>
+        <p>test.org.       IN   NS         dns.test.org.</p>
+        <p>dns             IN   A          192.168.202.100</p>
+        <p>aaa             IN   A          192.168.202.110</p>
+        <p style="color: red;">反向解析模板</p>
+        <p>$TTL 86400</p>
+        <p>@       IN   SOA        202.168.192.in-addr.arpa  root.test.org (</p>
+        <p>                                        2017121314      ; Serial</p>
+        <p>                                        28800   ; Refresh</p>
+        <p>                                        14400   ; Retry</p>
+        <p>                                        3600000 ; Expire</p>
+        <p>                                        86400 ) ; Minimum</p>
+        <p>@       IN   NS         dns.test.org.</p>
+        <p>100     IN   PTR        dns.test.org.</p>
+        <p>110     IN   PTR        aaa.test.org.</p>
+    </div>
+</body>
+</html>

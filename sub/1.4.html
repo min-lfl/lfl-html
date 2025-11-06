@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box1{
+            width: 800px;
+            /* height: 1000px; */
+            background-color: #f3f3f3;
+            margin: 50px auto;
+            padding: 80px 80px;
+            border: 10px solid black;
+        }
+        .box1 p{
+            font-size: 20px;
+            line-height: 24px;
+            white-space: pre-wrap;
+        }
+        .glood{
+            color: #6a9955;
+        }
+        body{
+            background-color: #e8b8b8;
+        }
+        *{
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">shell配置模板</h1>
+    <h6 style="text-align: center;">《按ctrl+A全选复制粘贴》</h6>
+    <div class="box1">
+        <p>#!/bin/bash</p>
+        <p># vim:sw=4:ts=4:et</p>
+        <p><<INFO</p>
+        <p>AUTHOR:<邮箱号></p>
+        <p>DATE:2021-04-21</p>
+        <p>DESCRIBE:描述脚本主要功能</p>
+        <p>SYSTEM:CentOS7/RedHat7</p>
+        <p>WARNING:警告信息</p>
+        <p>MODIFY:记录修改信息，方便查看和维护</p>
+        <p>INFO</p>
+        <p></p>
+        <p>export LC_ALL="zh_CN.UTF-8"     #支持中文</p>
+        <p>set -e            	#打开异常退出功能</p>
+        <p># set -x            #打开Debug功能</p>
+        <p></p>
+        <p>######################定义变量######################</p>
+        <p>source /etc/profile		#避免用ansible、Jenkins执行shell脚本出现环境变量不对的问题</p>
+        <p>WORKDIR="$(cd $(dirname "$0") || exit 1;pwd)"		#脚本所在路径</p>
+        <p>echo "Current Excute: bash ${WORKDIR}/$0 $@"</p>
+        <p></p>
+        <p>function_dir=${WORKDIR}/myfunction.lib</p>
+        <p></p>
+        <p>#创建日志文件</p>
+        <p>if [[ ! -d ${WORKDIR}/logs ]];then</p>
+        <p>    mkdir -p ${WORKDIR}/logs</p>
+        <p>else</p>
+        <p>    rm -f ${WORKDIR}/logs/*.log</p>
+        <p>fi</p>
+        <p>[[ $UID -ne 0 ]] && echo "[ERROR] Please Use root Excute......" && exit 1</p>
+        <p></p>
+        <p>#输出信息</p>
+        <p># ${FUNCNAME[0]代表当前函数名，$LINENO代表当前代码行号</p>
+        <p>echo "$(date "+%Y-%m-%d %T.%N")[ERROR ${FUNCNAME[0]}:$LINENO] Invalid Param"</p>
+        <p>echo "$(date "+%Y-%m-%d %T.%N")[INFO]:Install Success"</p>
+        <p>#加载函数库</p>
+        <p>if [[ -f "$function_dir" ]];then</p>
+        <p> 	source $function_dir</p>
+        <p>else</p>
+        <p>	echo -e "\033[31m函数库不存在\033[0m"</p>
+        <p>	exit 71</p>
+        <p>fi</p>
+        <p></p>
+        <p>######################功能函数######################</p>
+        <p>#检查环境</p>
+        <p>Check_Env() {</p>
+        <p>    echo "[INFO] Begin Check_Env..."</p>
+        <p>    [[ $UID -ne 0 ]] && echo "[ERROR] Please Use Admin(root) Excute......" && exit 1</p>
+        <p>    #检查命令是否存在</p>
+        <p>    for cmd_bin in curl mvn</p>
+        <p>    do</p>
+        <p>        if ! command -v ${cmd_bin} &> /dev/null;then</p>
+        <p>            echo "[ERROR] ${cmd_bin} command Not Exist" && exit 1</p>
+        <p>        fi</p>
+        <p>    done</p>
+        <p>    echo "[INFO] Check_Env Success"</p>
+        <p>}</p>
+        <p></p>
+        <p>#帮助信息</p>
+        <p>Help() {</p>
+        <p>	cat << EOF</p>
+        <p>Usage: </p>
+        <p>========================================================</p>
+        <p>optional arguments:</p>
+        <p>	-h	提供帮助信息</p>
+        <p>	-num	虚拟机编号</p>
+        <p>EXAMPLE:</p>
+        <p>	bash $0 -num 10 web1 eth0 192.168.4.1/24	</p>
+        <p>EOF</p>
+        <p>}</p>
+        <p></p>
+        <p>#打印脚本说明</p>
+        <p>Print() {</p>
+        <p>    cat  << EOF</p>
+        <p>##########################################################</p>
+        <p>#1、AUTHOR:</p>
+        <p>#2、DATE:2020-01-11</p>
+        <p>#3、功能：为ubuntu系统配置本地apt源和网络apt源</p>
+        <p>#4、注意事项：配置本地apt源需确保该脚本的同级目录下有正确的离线apt源</p>
+        <p>#5、制作离线apt源可参考：https://blog.csdn.net/anqixiang/article/details/100018413</p>
+        <p>##########################################################</p>
+        <p>EOF</p>
+        <p>}</p>
+        <p>#系统版本</p>
+        <p>System_Version() {</p>
+        <p>    cat << EOF</p>
+        <p>1.ubuntu14.04</p>
+        <p>2.ubuntu16.04</p>
+        <p>3.ubuntu18.04</p>
+        <p>EOF</p>
+        <p>}</p>
+        <p>#######################主函数#######################</p>
+        <p>[[ $# -ne 1 ]] && echo "[ERROR] Invalid Param!!! eg:bash $0 ansible_path" && exit 1</p>
+        <p>[[ $# -le 5 ]] && echo "[ERROR] Invalid Param!!!,Please Excute:bash $0 -h" && exit 1</p>
+        <p>#主函数</p>
+        <p>main() {</p>
+        <p>    Print</p>
+        <p>    cecho 32 "开始执行......"</p>
+        <p>    echo "1.本地源"</p>
+        <p>    echo "2.网络源"</p>
+        <p>    read -p  "请选择:" choice</p>
+        <p>    case ${choice} in</p>
+        <p>    1)</p>
+        <p>        Conf_Apt;;</p>
+        <p>    2)</p>
+        <p>        echo "1.ubuntu14.04"</p>
+        <p>        echo "2.ubuntu16.04"</p>
+        <p>        echo "3.ubuntu18.04"</p>
+        <p>        read -p "请选择系统版本:" choice</p>
+        <p>        case ${choice} in</p>
+        <p>        1)</p>
+        <p>            Conf_Ubuntu14.04;;</p>
+        <p>        2)</p>
+        <p>            Conf_Ubuntu16.04;;</p>
+        <p>        3)</p>
+        <p>            Conf_Ubuntu18.04;;</p>
+        <p>        *)</p>
+        <p>            cecho 31 "Invalid option!"</p>
+        <p>        esac</p>
+        <p>        ;;	    </p>
+        <p>    *)</p>
+        <p>        cecho 31 "Invalid option!"</p>
+        <p>    esac		</p>
+        <p>}</p>
+        <p>main</p>
+        <p></p>
+        <p>if [[ $# -eq 0 ]];then</p>
+        <p>    Excute_All</p>
+        <p>elif [[ "x$1" == "x-c" -a "$#" -eq 2 ]];then</p>
+        <p>    case $2 in</p>
+        <p>    system)</p>
+        <p>        Init_System;;</p>
+        <p>    *)</p>
+        <p>        cecho 31 "Invalid option:bash `basename $0` [-h]"</p>
+        <p>    esac</p>
+        <p>elif [[ "x$1" == "x-h" ]];then</p>
+        <p>    Help</p>
+        <p>else</p>
+        <p>    Help && exit 1</p>
+        <p>fi</p>
+        <p></p>
+        <p>[[ $# -eq 0 ]] && HELP</p>
+        <p>while getopts :hnum::a: ARGS</p>
+        <p>do</p>
+        <p>	case $ARGS in</p>
+        <p>	h)</p>
+        <p>		HELP;;</p>
+        <p>	nu|m)</p>
+        <p>		Name=rh7_node$OPTARG;;	</p>
+        <p>	\?)</p>
+        <p>		cecho 31 "Invalid option:bash `basename $0` [-h]"</p>
+        <p>	esac</p>
+        <p>done</p>
+    </div>
+</body>
+</html>

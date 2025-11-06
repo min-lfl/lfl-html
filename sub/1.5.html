@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box1{
+            width: 800px;
+            /* height: 1000px; */
+            background-color: #f3f3f3;
+            margin: 50px auto;
+            padding: 80px 80px;
+            border: 10px solid black;
+        }
+        .box1 p{
+            font-size: 20px;
+            line-height: 24px;
+            white-space: pre-wrap;
+        }
+        .glood{
+            color: #6a9955;
+        }
+        body{
+            background-color: #e8b8b8;
+        }
+        *{
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">Web网页配置模板</h1>
+    <h6 style="text-align: center;">《按ctrl+A全选复制粘贴》</h6>
+    <div class="box1">
+        <p style="color: red">带端口配置的httpd.conf</p>
+        <p>ServerRoot "/etc/httpd"</p>
+        <p></p>
+        <p class="glood">#Listen 12.34.56.78:80</p>
+        <p>Listen 80</p>
+        <p>Listen 192.168.221.101:8080</p>
+        <p>Listen 192.168.221.101:8081</p>
+        <p>Listen 192.168.221.101:8082</p>
+        <p>Listen 192.168.221.101:8083</p>
+        <p></p>
+        <p>Include conf.modules.d/*.conf</p>
+        <p></p>
+        <p>User apache</p>
+        <p>Group apache</p>
+        <p></p>
+        <p>ServerAdmin root@localhost</p>
+        <p></p>
+        <p>&lt;Directory /&gt;</p>
+        <p>    AllowOverride none</p>
+        <p>    Require all denied</p>
+        <p>&lt;/Directory&gt;</p>
+        <p></p>
+        <p>DocumentRoot "/var/www/html"</p>
+        <p>DirectoryIndex index.html index.htm</p>
+        <p>AddDefaultCharset GB2312</p>
+        <p class="glood">#</p>
+        <p class="glood"># Relax access to content within /var/www.</p>
+        <p class="glood">#</p>
+        <p>&lt;Directory "/var/www"&gt;</p>
+        <p>    AllowOverride None</p>
+        <p class="glood">    # Allow open access:</p>
+        <p>    Require all granted</p>
+        <p>&lt;/Directory&gt;</p>
+        <p></p>
+        <p class="glood"># Further relax access to the default document root:</p>
+        <p>&lt;Directory "/var/www/html"&gt;</p>
+        <p class="glood">    #</p>
+        <p class="glood">    # Possible values for the Options directive are "None", "All",</p>
+        <p class="glood">    # or any combination of:</p>
+        <p class="glood">    #   Indexes Includes FollowSymLinks SymLinksifOwnerMatch ExecCGI MultiViews</p>
+        <p class="glood">    #</p>
+        <p class="glood">    # Note that "MultiViews" must be named *explicitly* --- "Options All"</p>
+        <p class="glood">    # doesn't give it to you.</p>
+        <p class="glood">    #</p>
+        <p class="glood">    # The Options directive is both complicated and important.  Please see</p>
+        <p class="glood">    # http://httpd.apache.org/docs/2.4/mod/core.html#options</p>
+        <p class="glood">    # for more information.</p>
+        <p class="glood">    #</p>
+        <p>    Options Indexes FollowSymLinks</p>
+        <p></p>
+        <p class="glood">    #</p>
+        <p class="glood">    # AllowOverride controls what directives may be placed in .htaccess files.</p>
+        <p class="glood">    # It can be "All", "None", or any combination of the keywords:</p>
+        <p class="glood">    #   Options FileInfo AuthConfig Limit</p>
+        <p class="glood">    #</p>
+        <p>    AllowOverride None</p>
+        <p></p>
+        <p class="glood">    #</p>
+        <p class="glood">    # Controls who can get stuff from this server.</p>
+        <p class="glood">    #</p>
+        <p>    Require all granted</p>
+        <p>&lt;/Directory&gt;</p>
+        <p></p>
+        <p class="glood">#</p>
+        <p class="glood"># DirectoryIndex: sets the file that Apache will serve if a directory</p>
+        <p class="glood"># is requested.</p>
+        <p class="glood">#</p>
+        <p>&lt;IfModule dir_module&gt;</p>
+        <p>    DirectoryIndex index.html</p>
+        <p>&lt;/IfModule&gt;</p>
+        <p></p>
+        <p class="glood">#</p>
+        <p class="glood"># The following lines prevent .htaccess and .htpasswd files from being </p>
+        <p class="glood"># viewed by Web clients. </p>
+        <p class="glood">#</p>
+        <p>&lt;Files ".ht*"&gt;</p>
+        <p>    Require all denied</p>
+        <p>&lt;/Files&gt;</p>
+        <p></p>
+        <p class="glood">#</p>
+        <p class="glood"># ErrorLog: The location of the error log file.</p>
+        <p class="glood"># If you do not specify an ErrorLog directive within a <VirtualHost></p>
+        <p class="glood"># container, error messages relating to that virtual host will be</p>
+        <p class="glood"># logged here.  If you *do* define an error logfile for a <VirtualHost></p>
+        <p class="glood"># container, that host's errors will be logged there and not here.</p>
+        <p class="glood">#</p>
+        <p>ErrorLog "logs/error_log"</p>
+        <p></p>
+        <p class="glood">#</p>
+        <p class="glood"># LogLevel: Control the number of messages logged to the error_log.</p>
+        <p class="glood"># Possible values include: debug, info, notice, warn, error, crit,</p>
+        <p class="glood"># alert, emerg.</p>
+        <p class="glood">#</p>
+        <p>LogLevel warn</p>
+        <p></p>
+        <p>&lt;IfModule log_config_module&gt;</p>
+        <p class="glood">    #</p>
+        <p class="glood">    # The following directives define some format nicknames for use with</p>
+        <p class="glood">    # a CustomLog directive (see below).</p>
+        <p class="glood">    #</p>
+        <p class="glood">    LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" combined</p>
+        <p class="glood">    LogFormat "%h %l %u %t \"%r\" %>s %b" common</p>
+        <p></p>
+        <p>    &lt;IfModule logio_module&gt;</p>
+        <p class="glood">      # You need to enable mod_logio.c to use %I and %O</p>
+        <p class="glood">      LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" %I %O" combinedio</p>
+        <p>    &lt;/IfModule&gt;</p>
+        <p></p>
+        <p>    #</p>
+        <p>    # The location and format of the access logfile (Common Logfile Format).</p>
+        <p>    # If you do not define any access logfiles within a <VirtualHost></p>
+        <p>    # container, they will be logged here.  Contrariwise, if you *do*</p>
+        <p>    # define per-<VirtualHost> access logfiles, transactions will be</p>
+        <p>    # logged therein and *not* in this file.</p>
+        <p>    #</p>
+        <p>    #CustomLog "logs/access_log" common</p>
+        <p></p>
+        <p>    #</p>
+        <p>    # If you prefer a logfile with access, agent, and referer information</p>
+        <p>    # (Combined Logfile Format) you can use the following directive.</p>
+        <p>    #</p>
+        <p>    CustomLog "logs/access_log" combined</p>
+        <p>&lt;/IfModule&gt;</p>
+        <p></p>
+        <p>&lt;IfModule alias_module&gt;</p>
+        <p>    #</p>
+        <p>    # Redirect: Allows you to tell clients about documents that used to </p>
+        <p>    # exist in your server's namespace, but do not anymore. The client </p>
+        <p>    # will make a new request for the document at its new location.</p>
+        <p>    # Example:</p>
+        <p>    # Redirect permanent /foo http://www.example.com/bar</p>
+        <p></p>
+        <p>    #</p>
+        <p>    # Alias: Maps web paths into filesystem paths and is used to</p>
+        <p>    # access content that does not live under the DocumentRoot.</p>
+        <p>    # Example:</p>
+        <p>    # Alias /webpath /full/filesystem/path</p>
+        <p>    #</p>
+        <p>    # If you include a trailing / on /webpath then the server will</p>
+        <p>    # require it to be present in the URL.  You will also likely</p>
+        <p>    # need to provide a <Directory> section to allow access to</p>
+        <p>    # the filesystem path.</p>
+        <p></p>
+        <p>    #</p>
+        <p>    # ScriptAlias: This controls which directories contain server scripts. </p>
+        <p>    # ScriptAliases are essentially the same as Aliases, except that</p>
+        <p>    # documents in the target directory are treated as applications and</p>
+        <p>    # run by the server when requested rather than as documents sent to the</p>
+        <p>    # client.  The same rules about trailing "/" apply to ScriptAlias</p>
+        <p>    # directives as to Alias.</p>
+        <p>    #</p>
+        <p>    ScriptAlias /cgi-bin/ "/var/www/cgi-bin/"</p>
+        <p></p>
+        <p>&lt;/IfModule&gt;</p>
+        <p></p>
+        <p class="glood">#</p>
+        <p class="glood"># "/var/www/cgi-bin" should be changed to whatever your ScriptAliased</p>
+        <p class="glood"># CGI directory exists, if you have that configured.</p>
+        <p class="glood">#</p>
+        <p>&lt;Directory "/var/www/cgi-bin"&gt;</p>
+        <p>    AllowOverride None</p>
+        <p>    Options None</p>
+        <p>    Require all granted</p>
+        <p>&lt;/Directory&gt;</p>
+        <p>
+
+        </p>
+        <p>&lt;IfModule mime_module&gt;</p>
+        <p>    #</p>
+        <p>    # TypesConfig points to the file containing the list of mappings from</p>
+        <p>    # filename extension to MIME-type.</p>
+        <p>    #</p>
+        <p>    TypesConfig /etc/mime.types</p>
+        <p></p>
+        <p>    #</p>
+        <p>    # AddType allows you to add to or override the MIME configuration</p>
+        <p>    # file specified in TypesConfig for specific file types.</p>
+        <p>    #</p>
+        <p>    #AddType application/x-gzip .tgz</p>
+        <p>    #</p>
+        <p>    # AddEncoding allows you to have certain browsers uncompress</p>
+        <p>    # information on the fly. Note: Not all browsers support this.</p>
+        <p>    #</p>
+        <p>    #AddEncoding x-compress .Z</p>
+        <p>    #AddEncoding x-gzip .gz .tgz</p>
+        <p>    #</p>
+        <p>    # If the AddEncoding directives above are commented-out, then you</p>
+        <p>    # probably should define those extensions to indicate media types:</p>
+        <p>    #</p>
+        <p>    AddType application/x-compress .Z</p>
+        <p>    AddType application/x-gzip .gz .tgz</p>
+        <p></p>
+        <p>    #</p>
+        <p>    # AddHandler allows you to map certain file extensions to "handlers":</p>
+        <p>    # actions unrelated to filetype. These can be either built into the server</p>
+        <p>    # or added with the Action directive (see below)</p>
+        <p>    #</p>
+        <p>    # To use CGI scripts outside of ScriptAliased directories:</p>
+        <p>    # (You will also need to add "ExecCGI" to the "Options" directive.)</p>
+        <p>    #</p>
+        <p>    #AddHandler cgi-script .cgi</p>
+        <p></p>
+        <p>    # For type maps (negotiated resources):</p>
+        <p>    #AddHandler type-map var</p>
+        <p></p>
+        <p>    #</p>
+        <p>    # Filters allow you to process content before it is sent to the client.</p>
+        <p>    #</p>
+        <p>    # To parse .shtml files for server-side includes (SSI):</p>
+        <p>    # (You will also need to add "Includes" to the "Options" directive.)</p>
+        <p>    #</p>
+        <p>    AddType text/html .shtml</p>
+        <p>    AddOutputFilter INCLUDES .shtml</p>
+        <p>&lt;/IfModule&gt;</p>
+        <p></p>
+        <p class="glood">#</p>
+        <p class="glood"># Specify a default charset for all content served; this enables</p>
+        <p class="glood"># interpretation of all content as UTF-8 by default.  To use the </p>
+        <p class="glood"># default browser choice (ISO-8859-1), or to allow the META tags</p>
+        <p class="glood"># in HTML content to override this choice, comment out this</p>
+        <p class="glood"># directive:</p>
+        <p class="glood">#</p>
+        <p>AddDefaultCharset UTF-8</p>
+        <p></p>
+        <p>&lt;IfModule mime_magic_module&gt;</p>
+        <p>    #</p>
+        <p>    # The mod_mime_magic module allows the server to use various hints from the</p>
+        <p>    # contents of the file itself to determine its type.  The MIMEMagicFile</p>
+        <p>    # directive tells the module where the hint definitions are located.</p>
+        <p>    #</p>
+        <p>    MIMEMagicFile conf/magic</p>
+        <p>&lt;/IfModule&gt;</p>
+        <p></p>
+        <p class="glood">#</p>
+        <p class="glood"># Customizable error responses come in three flavors:</p>
+        <p class="glood"># 1) plain text 2) local redirects 3) external redirects</p>
+        <p class="glood">#</p>
+        <p class="glood"># Some examples:</p>
+        <p class="glood">#ErrorDocument 500 "The server made a boo boo."</p>
+        <p class="glood">#ErrorDocument 404 /missing.html</p>
+        <p class="glood">#ErrorDocument 404 "/cgi-bin/missing_handler.pl"</p>
+        <p class="glood">#ErrorDocument 402 http://www.example.com/subscription_info.html</p>
+        <p class="glood">#</p>
+        <p></p>
+        <p class="glood">#</p>
+        <p class="glood"># EnableMMAP and EnableSendfile: On systems that support it, </p>
+        <p class="glood"># memory-mapping or the sendfile syscall may be used to deliver</p>
+        <p class="glood"># files.  This usually improves server performance, but must</p>
+        <p class="glood"># be turned off when serving from networked-mounted </p>
+        <p class="glood"># filesystems or if support for these functions is otherwise</p>
+        <p class="glood"># broken on your system.</p>
+        <p class="glood"># Defaults if commented: EnableMMAP On, EnableSendfile Off</p>
+        <p class="glood">#</p>
+        <p class="glood">#EnableMMAP off</p>
+        <p>EnableSendfile on</p>
+        <p></p>
+        <p class="glood"># Supplemental configuration</p>
+        <p class="glood">#</p>
+        <p class="glood"># Load config files in the "/etc/httpd/conf.d" directory, if any.</p>
+        <p>IncludeOptional conf.d/*.conf</p>
+        <p>Include vhost-conf.d/*.conf</p>
+        <p style="color: red;">端口配置文本</p>
+        <p style="color: #9c97ea;">&lt;VirtualHost 192.168.200.101:8080&gt;</p>
+        <p style="color: #9c97ea;">DocumentRoot /var/www/html/hr</p>
+        <p style="color: #9c97ea;">ServerName hr.test1.com</p>
+        <p style="color: #9c97ea;">&lt;Directory /var/www/html/hr&gt;</p>
+        <p style="color: #9c97ea;">Require ip 192.168.200.0/24</p>
+        <p style="color: #9c97ea;">&lt;/Directory&gt;</p>
+        <p style="color: #9c97ea;">&lt;/virtualHost&gt;</p>
+        <p style="color: #9c97ea;"></p>
+        <p style="color: #9c97ea;">&lt;VirtualHost 192.168.200.101:8081&gt;</p>
+        <p style="color: #9c97ea;">DocumentRoot /var/www/html/mk</p>
+        <p style="color: #9c97ea;">ServerName mk.test1.com</p>
+        <p style="color: #9c97ea;">&lt;Directory /var/www/html/mk&gt;</p>
+        <p style="color: #9c97ea;">Require ip 192.168.200.0/24</p>
+        <p style="color: #9c97ea;">&lt;/Directory&gt;</p>
+        <p style="color: #9c97ea;">&lt;/virtualHost&gt;</p>
+        <p style="color: #9c97ea;"></p>
+        <p style="color: #9c97ea;">&lt;VirtualHost 192.168.200.101:8082&gt;</p>
+        <p style="color: #9c97ea;">DocumentRoot /var/www/html/main</p>
+        <p style="color: #9c97ea;">ServerName www.test1.com</p>
+        <p style="color: #9c97ea;">&lt;Directory /var/www/html/main&gt;</p>
+        <p style="color: #9c97ea;">Require all granted</p>
+        <p style="color: #9c97ea;">&lt;/Directory&gt;</p>
+        <p style="color: #9c97ea;">&lt;/virtualHost&gt;</p>
+    </div>
+</body>
+</html>

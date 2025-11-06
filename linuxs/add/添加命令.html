@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>管理系统</title>
+    <style type="text/css">
+        body {
+            /* background-image: url(../student.jpg); */
+            background-color:black;
+            background-size: 100%;
+        }
+
+        .box {
+            display: table;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .add {
+            margin-bottom: 20px;
+        }
+        *{
+            color: green;
+            background-color:black;
+        }
+    </style>
+</head>
+<body>
+<!--输出定制表单-->
+<div class="box">
+    <h2>添加命令</h2>
+    <div class="add">
+        <form action="添加命令操作.php" method="post" enctype="multipart/form-data">
+            <table border="1">
+                <tr>
+                    <th>命令id： </th>
+                    <td><input type="text" name="id" size="25" value="" placeholder="选填"></td>
+                </tr>
+                <tr>
+                    <th>命令本身：</th>
+                    <td><input type="text" name="ml" size="25" value="" id="ml"></td>
+                </tr>
+                <tr>
+                    <th>命令参数：</th>
+                    <td><input type="text" name="cs" size="25" value="-" id="cs"></td>
+                </tr>
+                <tr>
+                    <th>运行环境：</th>
+                    <td><input type="text" name="hj" size="25" value="centos"></td>
+                </tr>
+                <tr>
+                    <th>命令例子：</th>
+                    <td><input type="text" name="mlcs" size="25" value="" id="mlcs"></td>
+                </tr>
+                <tr>
+                    <th>命令分类：</th>
+                    <td>
+                        <select name="classification">
+                            <option selected value="">--请选择--</option>
+                            <option value="文件类">文件类</option>
+                            <option value="服务类">服务类</option>
+                            <option value="系统类">系统类</option>
+                            <option value="用户及权限类">用户及权限类</option>
+                            <option value="openstack类">openstack类</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th>命令描述：</th>
+                    <td><textarea name="miaoshu" id="" cols="25" rows="6"></textarea></td>
+                </tr>
+                <tr>
+                    <th></th>
+                    <td>
+                        <input type="button" onClick="javascript :history.back(-1);" value="返回">&nbsp;&nbsp;&nbsp;
+                        <input type="reset" value="重置">&nbsp;&nbsp;&nbsp;
+                        <input type="submit" value="提交">&nbsp;&nbsp;&nbsp;
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+    <h5>注意最好不要超过45个字符</h5>
+</div>
+<script>
+    // 自动填充命令例子栏
+    var ml=document.getElementById("ml")
+    var cs=document.getElementById("cs")
+    var mlcs=document.getElementById("mlcs")
+    ml.addEventListener("input",function(){mlcs.value=ml.value.toString()})
+    cs.addEventListener("input",function(){mlcs.value=ml.value.toString()+" "+cs.value.toString()+" "})
+
+</script>
+</body>
+</html>

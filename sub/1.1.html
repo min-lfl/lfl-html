@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box1{
+            width: 800px;
+            /* height: 1000px; */
+            background-color: #f3f3f3;
+            margin: 50px auto;
+            padding: 80px 80px;
+            border: 10px solid black;
+        }
+        .box1 p{
+            font-size: 20px;
+            line-height: 24px;
+        }
+        .glood{
+            color: #6a9955;
+        }
+        body{
+            background-color: #e8b8b8;
+        }
+        *{
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">FTP配置模板</h1>
+    <h6 style="text-align: center;">《按ctrl+A全选复制粘贴》</h6>
+    <div class="box1">
+        <p class="glood"># Example config file /etc/vsftpd/vsftpd.conf</p>
+        <p class="glood">#</p>
+        <p class="glood"># Allow anonymous FTP? (Beware - allowed by default if you comment this out).</p>
+        <p>anonymous_enable=YES</p>
+        <p class="glood">#</p>
+        <p class="glood"># Uncomment this to allow local users to log in.</p>
+        <p>local_enable=YES</p>
+        <p class="glood">#</p>
+        <p class="glood"># Uncomment this to enable any form of FTP write command.</p>
+        <p>write_enable=YES</p>
+        <p class="glood">#</p>
+        <p class="glood"># Default umask for local users is 077. You may wish to change this to 022,</p>
+        <p class="glood"># if your users expect that (022 is used by most other ftpd's)</p>
+        <p>local_umask=022</p>
+        <p class="glood">#anon_umask=022</p>
+        <p class="glood">#</p>
+        <p class="glood"># Activate directory messages - messages given to remote users when they</p>
+        <p class="glood"># go into a certain directory.</p>
+        <p>dirmessage_enable=YES</p>
+        <p class="glood">#</p>
+        <p class="glood"># Activate logging of uploads/downloads.</p>
+        <p>xferlog_enable=YES</p>
+        <p class="glood">#</p>
+        <p class="glood"># Make sure PORT transfer connections originate from port 20 (ftp-data).</p>
+        <p>connect_from_port_20=YES</p>
+        <p class="glood">#</p>
+        <p class="glood">#chown_uploads=YES</p>
+        <p>listen=YES</p>
+        <p class="glood">#</p>
+        <p class="glood"># Make sure, that one of the listen options is commented !!</p>
+        <p class="glood">#listen_ipv6=YES</p>
+        <p class="glood"></p>
+        <p>pam_service_name=vsftpd</p>
+        <p class="glood">#/etc/vsftpd/user_list文件是否生效</p>
+        <p>userlist_enable=YES</p>
+        <p class="glood">#配置本地用户的根目录</p>
+        <p>local_root=/var/ftp/anon</p>
+        <p class="glood">#是否把所有用户限制在根目录下</p>
+        <p>chroot_local_user=YES</p>
+        <p class="glood">#启用例外用户，以及设置例外用户名单文件位置</p>
+        <p class="glood">#例外用户不会被锁定在主目录</p>
+        <p>chroot_list_enable=YES</p>
+        <p>chroot_list_file=/etc/vsftpd/chroot_list</p>
+        <p class="glood">#开启被动模式</p>
+        <p>pasv_enable=YES</p>
+        <p>allow_writeable_chroot=YES</p>
+        <p class="glood">#设置地址以及端口</p>
+        <p>pasv_address=121.40.168.187</p>
+        <p>pasv_min_port=50000</p>
+        <p>pasv_max_port=50010</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box1{
+            width: 800px;
+            /* height: 1000px; */
+            background-color: #f3f3f3;
+            margin: 50px auto;
+            padding: 80px 80px;
+            border: 10px solid black;
+        }
+        .box1 p{
+            font-size: 20px;
+            line-height: 24px;
+            white-space: pre-wrap;
+        }
+        .glood{
+            color: #6a9955;
+        }
+        body{
+            background-color: #e8b8b8;
+        }
+        *{
+            padding: 0;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">主机DHCP配置模板</h1>
+    <h6 style="text-align: center;">《按ctrl+A全选复制粘贴》</h6>
+    <div class="box1">
+        <p class="glood"># dhcpd.conf</p>
+        <p class="glood">#</p>
+        <p class="glood"># Sample configuration file for ISC dhcpd</p>
+        <p class="glood">#</p>
+        <p></p>
+        <p class="glood"># option definitions common to all supported networks...</p>
+        <p></p>
+        <p>authoritative;</p>
+        <p class="glood">#设置租期7200秒</p>
+        <p>default-lease-time 7200;</p>
+        <p class="glood">#设置最大租期72000秒</p>
+        <p>max-lease-time 72000;</p>
+        <p class="glood">#设置域名</p>
+        <p>option domain-name "test1.com";</p>
+        <p class="glood">#设置DNS服务器</p>
+        <p>option domain-name-servers 114.114.114.114;</p>
+        <p></p>
+        <p class="glood">#设置地址池 网段 掩码 可分配始 可分配末 网关 </p>
+        <p>subnet 192.168.200.0 netmask 255.255.255.0 {</p>
+        <p>  range 192.168.200.100 192.168.200.200;</p>
+        <p>  option routers 192.168.200.45;</p>
+        <p>}</p>
+        <p></p>
+        <p class="glood">#设置指定某物理地址一个IP地址</p>
+        <p>host pc1 {</p>
+        <p>  hardware ethernet 00:0c:29:ad:d5:45;</p>
+        <p>  fixed-address 192.168.200.66;</p>
+        <p>}</p>
+        <p class="glood"># Use this to enble / disable dynamic dns updates globally.</p>
+        <p class="glood">#ddns-update-style none;</p>
+        <p></p>
+        <p class="glood"># If this DHCP server is the official DHCP server for the local</p>
+        <p class="glood"># network, the authoritative directive should be uncommented.</p>
+        <p class="glood">#authoritative;</p>
+        <p></p>
+        <p class="glood"># Use this to send dhcp log messages to a different log file (you also</p>
+        <p class="glood"># have to hack syslog.conf to complete the redirection).</p>
+        <p>log-facility local7;</p>
+        <p></p>
+        <p class="glood"># No service will be given on this subnet, but declaring it helps the </p>
+        <p class="glood"># DHCP server to understand the network topology.</p>
+        <p></p>
+        <p>subnet 10.152.187.0 netmask 255.255.255.0 {</p>
+        <p>}</p>
+        <p></p>
+        <p class="glood"># This is a very basic subnet declaration.</p>
+        <p></p>
+        <p class="glood"># This declaration allows BOOTP clients to get dynamic addresses,</p>
+        <p class="glood"># which we don't really recommend.</p>
+        <p></p>
+        <p>subnet 10.254.239.32 netmask 255.255.255.224 {</p>
+        <p>  range dynamic-bootp 10.254.239.40 10.254.239.60;</p>
+        <p>  option broadcast-address 10.254.239.31;</p>
+        <p>  option routers rtr-239-32-1.example.org;</p>
+        <p>}</p>
+        <p></p>
+        <p class="glood"># A slightly different configuration for an internal subnet.</p>
+        <p>subnet 10.5.5.0 netmask 255.255.255.224 {</p>
+        <p>  range 10.5.5.26 10.5.5.30;</p>
+        <p>  option domain-name-servers ns1.internal.example.org;</p>
+        <p>  option domain-name "internal.example.org";</p>
+        <p>  option routers 10.5.5.1;</p>
+        <p>  option broadcast-address 10.5.5.31;</p>
+        <p>  default-lease-time 600;</p>
+        <p>  max-lease-time 7200;</p>
+        <p>}</p>
+        <p></p>
+        <p class="glood"># Hosts which require special configuration options can be listed in</p>
+        <p class="glood"># host statements.   If no address is specified, the address will be</p>
+        <p class="glood"># allocated dynamically (if possible), but the host-specific information</p>
+        <p class="glood"># will still come from the host declaration.</p>
+        <p></p>
+        <p></p>
+        <p class="glood"># Fixed IP addresses can also be specified for hosts.   These addresses</p>
+        <p class="glood"># should not also be listed as being available for dynamic assignment.</p>
+        <p class="glood"># Hosts for which fixed IP addresses have been specified can boot using</p>
+        <p class="glood"># BOOTP or DHCP.   Hosts for which no fixed address is specified can only</p>
+        <p class="glood"># be booted with DHCP, unless there is an address range on the subnet</p>
+        <p class="glood"># to which a BOOTP client is connected which has the dynamic-bootp flag</p>
+        <p class="glood"># set.</p>
+        <p>host fantasia {</p>
+        <p>  hardware ethernet 08:00:07:26:c0:a5;</p>
+        <p>  fixed-address fantasia.fugue.com;</p>
+        <p>}</p>
+        <p></p>
+        <p class="glood"># You can declare a class of clients and then do address allocation</p>
+        <p class="glood"># based on that.   The example below shows a case where all clients</p>
+        <p class="glood"># in a certain class get addresses on the 10.17.224/24 subnet, and all</p>
+        <p class="glood"># other clients get addresses on the 10.0.29/24 subnet.</p>
+        <p></p>
+        <p>class "foo" {</p>
+        <p>  match if substring (option vendor-class-identifier, 0, 4) = "SUNW";</p>
+        <p>}</p>
+        <p></p>
+        <p>shared-network 224-29 {</p>
+        <p>  subnet 10.17.224.0 netmask 255.255.255.0 {</p>
+        <p>    option routers rtr-224.example.org;</p>
+        <p>  }</p>
+        <p>  subnet 10.0.29.0 netmask 255.255.255.0 {</p>
+        <p>    option routers rtr-29.example.org;</p>
+        <p>  }</p>
+        <p>  pool {</p>
+        <p>    allow members of "foo";</p>
+        <p>    range 10.17.224.10 10.17.224.250;</p>
+        <p>  }</p>
+        <p>  pool {</p>
+        <p>    deny members of "foo";</p>
+        <p>    range 10.0.29.10 10.0.29.230;</p>
+        <p>  }</p>
+        <p>}</p>
+        <p></p>
+    </div>
+</body>
+</html>
